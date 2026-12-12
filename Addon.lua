@@ -473,13 +473,13 @@ if PLAYER_CLASS == "DRUID" then
 		end
 
 		local mountOK, flightOK = SecureCmdOptionParse(MOUNT_CONDITION), LibFlyable:IsFlyableArea()
-		if mountOK and flightOK and C_SpellBook.IsPlayerSpell(SpellID["Travel Form"]) then
+		if mountOK and flightOK and C_SpellBook.IsSpellKnown(SpellID["Travel Form"]) then
 			return "/cast " .. SpellName["Travel Form"]
 		end
 
-		if C_SpellBook.IsPlayerSpell(SpellID["Travel Form"]) and (IsOutdoors() or IsSubmerged()) then
+		if C_SpellBook.IsSpellKnown(SpellID["Travel Form"]) and (IsOutdoors() or IsSubmerged()) then
 			return "/cast [nomounted] " .. SpellName["Travel Form"]
-		elseif C_SpellBook.IsPlayerSpell(SpellID["Cat Form"]) then
+		elseif C_SpellBook.IsSpellKnown(SpellID["Cat Form"]) then
 			return "/cast [nomounted" .. BLOCKING_FORMS .. "] " .. SpellName["Cat Form"]
 		end
 	end
